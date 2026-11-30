@@ -53,7 +53,7 @@ class GameObject:
     
     def draw(self):
         """
-        Метод для отриовки
+        Метод для отрисовки
         """
         pass
 
