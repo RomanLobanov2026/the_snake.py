@@ -62,7 +62,7 @@ class Apple(GameObject):
         super().__init__(APPLE_COLOR)
         self.randomize_position
 
-    def randomize_position(self, randint):
+    def randomize_position(self):
         """Устанавливает яблоку случайную позицию на поле"""
         custom_x = randint(0, GRID_WIDTH - 1) * GRID_SIZE
         custom_y = randint(0, GRID_HEIGHT - 1) * GRID_SIZE
@@ -126,9 +126,6 @@ class Snake(GameObject):
 
         # Отрисовка головы змейки
         head_rect = pygame.Rect(self.positions[0], (GRID_SIZE, GRID_SIZE))
-        print(type(self.positions[0]), self.positions[0])
-        print(type(GRID_SIZE), GRID_SIZE)
-        print(type(head_rect))
         pygame.draw.rect(screen, self.body_color, head_rect)
         pygame.draw.rect(screen, BORDER_COLOR, head_rect, 1)
 
