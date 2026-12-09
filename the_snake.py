@@ -1,3 +1,4 @@
+from random import randint
 import pygame
 
 # Константы для размеров поля и сетки:
@@ -44,7 +45,7 @@ class GameObject:
     def __init__(self, body_color=None):
         """Инициализация класса"""
         self.position = (SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2)
-        self.body_color = None
+        self.body_color = body_color
 
     def draw(self):
         """Метод для отрисовки"""
@@ -60,7 +61,7 @@ class Apple(GameObject):
     def __init__(self):
         """Инициализирует яблоко"""
         super().__init__(APPLE_COLOR)
-        self.randomize_position
+        self.randomize_position()
 
     def randomize_position(self):
         """Устанавливает яблоку случайную позицию на поле"""
@@ -69,7 +70,7 @@ class Apple(GameObject):
         self.position = (custom_x, custom_y)
 
 #   Метод draw класса Apple
-#   def draw(self):
+    def draw(self):
         """Отрисовка яблока"""
         rect = pygame.Rect(self.position, (GRID_SIZE, GRID_SIZE))
         pygame.draw.rect(screen, self.body_color, rect)
@@ -179,14 +180,14 @@ def main():
         if snake.get_head_position() in snake.positions[1:]:
             snake.reset()
             apple.randomize_position()
-            apple.draw(screen)
+            apple.draw()
 
         if snake.get_head_position() == apple.position:
             snake.length += 1
-            apple.randomize_position(snake.positions)
+            apple.randomize_position()
             apple.draw(screen)
         pygame.display.update()
-        snake.draw(screen)
+        snake.draw()
 
 
 if __name__ == '__main__':
